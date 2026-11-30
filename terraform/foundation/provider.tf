@@ -1,6 +1,6 @@
 terraform {
   required_version = ">= 1.5.0"
-
+  
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -12,11 +12,13 @@ terraform {
     }
   }
 
+  # This state file will be completely isolated from the VM compute state
   backend "azurerm" {
     resource_group_name  = "RG-StorageTF"
     storage_account_name = "sttfstateavd7ya85"
-    container_name       = "tfstate1"
-    key                  = "Hostpool.tfstate"
+    container_name       = "tfstate"
+    key                  = "foundation.tfstate"
+    use_oidc             = true
   }
 }
 
@@ -27,6 +29,6 @@ provider "azurerm" {
       recover_soft_deleted_key_vaults = true
     }
   }
-
+  use_oidc                   = true
   skip_provider_registration = true
 }
